@@ -48,7 +48,8 @@ export default defineConfig(() => {
     },
   };
   export default defineConfig({
-  // keep your existing plugins line here
   base: '/project-monthsary/',
+  plugins: [ ... ],
+  // ...keep the rest of your original settings here
 })
 });
