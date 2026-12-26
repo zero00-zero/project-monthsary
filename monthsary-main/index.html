@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+      content="width=device-width, initial-scale=1.0"
     />
     <title>Happy 2nd Monthsary</title>
     <meta
@@ -66,7 +66,8 @@
         color: var(--ink);
         background-color: var(--sky-mid);
         overflow-x: hidden;
-        overscroll-behavior: none;
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
       }
 
       button,
@@ -898,6 +899,9 @@
         backdrop-filter: blur(5px);
         -webkit-backdrop-filter: blur(5px);
         overflow-y: auto;
+        overscroll-behavior-y: contain;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-y;
       }
       .modal-backdrop.open {
         display: flex;
@@ -924,6 +928,9 @@
         box-shadow: 0 10px 0 rgba(30, 34, 48, 0.26);
         animation: modalPop 0.3s var(--ease-pop) both;
         margin: auto;
+        overscroll-behavior-y: contain;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-y;
       }
       .modal-card.wide {
         width: min(760px, 100%);
@@ -2207,6 +2214,21 @@
         overflow-x: clip;
       }
       @media (max-width: 780px) {
+        html,
+        body {
+          min-height: 100dvh;
+          overscroll-behavior-y: auto;
+        }
+        .screen {
+          min-height: 100svh;
+          min-height: 100dvh;
+          justify-content: flex-start;
+          padding-top: max(24px, env(safe-area-inset-top, 0px));
+          padding-bottom: max(92px, calc(72px + env(safe-area-inset-bottom, 0px)));
+        }
+        #screen-title {
+          overflow-y: visible;
+        }
         .station-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 14px;
@@ -5107,6 +5129,9 @@
           .querySelectorAll(".screen")
           .forEach((s) => s.classList.remove("active"));
         $(`screen-${name}`).classList.add("active");
+        // Each screen is a new view. Resetting the document scroll avoids opening
+        // a shorter mobile screen partway down from the previous one.
+        window.scrollTo(0, 0);
         $("top-hud").classList.toggle(
           "hidden-hud",
           name === "title" || name === "gate" || name === "admin",
