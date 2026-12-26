@@ -47,9 +47,5 @@ export default defineConfig(() => {
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
   };
-  export default defineConfig({
   base: '/project-monthsary/',
-  plugins: [ ... ],
-  // ...keep the rest of your original settings here
-})
 });
