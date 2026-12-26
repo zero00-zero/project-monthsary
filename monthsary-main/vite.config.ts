@@ -6,6 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: '/project-monthsary/',
     plugins: [
       react(),
       tailwindcss(),
@@ -47,5 +48,4 @@ export default defineConfig(() => {
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
   };
-  base: '/project-monthsary/',
 });
