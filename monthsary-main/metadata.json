@@ -1,0 +1,6 @@
+{
+  "name": "Happy 2nd Monthsary",
+  "description": "A cozy, hand-drawn interactive sky gift celebrating our 2nd monthsary with mini-games, puzzles, star-sealed letters, wish jar notes, scratch-off date coupons, and a secret finale.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
